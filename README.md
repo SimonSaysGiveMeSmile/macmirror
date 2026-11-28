@@ -1,5 +1,9 @@
 # MacMirror
 
+MacMirror is an open-source Apple Sidecar and Luna Display alternative (work in progress) that turns an iPad or iPhone into a wireless second screen and remote control for a Mac, over the local network or the internet via direct IPv6.
+
+There is no screenshot or demo yet: the project is at the scaffolding stage, and the host and iOS client forks have not landed in this repo.
+
 An open-source [Sidecar](https://support.apple.com/en-us/102189)/Luna-Display alternative: turn an **iPad or iPhone into a wireless display + control surface for your Mac**, over the local network *or* the open internet via direct global IPv6 — the same way [Son of Anton] connects devices.
 
 It aims for the **system's theoretical performance ceiling**: up to **4K · 120 Hz · HDR/XDR**, hardware-encoded, low latency, with full keyboard / trackpad / touch control and two-way file transfer. Pairing is a **QR code or link carrying a session token**.
@@ -29,7 +33,33 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detail and [docs/DECISIONS.
 - **HDR + 4K120 need the right silicon.** Capture HDR needs **macOS 15+**; 4K120 HEVC realtime needs an **M-series Max/Ultra**. (Dev machine: M1 Max / macOS 26.5 — ✅.)
 - **License: GPLv3**, inherited from forking Moonlight.
 
-## Layout
+## Features (planned, see the roadmap for status)
+
+- Mirror or extend a Mac display to iPad / iPhone, including an auto-created virtual display for a true extended desktop
+- Up to 4K, 120 Hz and HDR/XDR, hardware-encoded HEVC Main10 via VideoToolbox, captured with ScreenCaptureKit
+- Full keyboard, trackpad (raw deltas) and multitouch control of the Mac
+- Two-way file transfer
+- Works on the LAN (mDNS/Bonjour) and across networks over direct global IPv6 (no relay needed when both ends are reachable)
+- QR-code or link pairing with a session token and certificate-fingerprint pinning
+
+## Getting started (current milestone)
+
+What works today is the Milestone 0 baseline (unmodified upstream host + Moonlight client) and the host-side pairing QR generator from Milestone 1.
+
+```bash
+# Milestone 0: run the Lumen host in your own Terminal (needs Screen Recording + Accessibility)
+./scripts/run-host.sh
+
+# Milestone 1: generate a pairing QR code + macmirror://pair link on the host
+cd tunnel/pairing-tool
+npm install
+npm run pair                       # auto-detects global IPv6 and the port from sunshine.conf
+node generate-qr.mjs --host <addr> --port 3333   # override address / port
+```
+
+Then install Moonlight on the iPad and connect over the LAN. Full steps: [docs/ROADMAP.md](docs/ROADMAP.md); pairing format: [tunnel/protocol/PAIRING.md](tunnel/protocol/PAIRING.md).
+
+## Project structure
 
 ```
 docs/      PRD, architecture, roadmap, decision log
@@ -38,5 +68,9 @@ client/    iOS/iPadOS app (fork of moonlight-ios)
 tunnel/    IPv6 connectivity + QR/token pairing + shared protocol
 scripts/   dev/build/run helpers
 ```
+
+## License
+
+GPLv3 (see [LICENSE](LICENSE)), inherited from the Moonlight ecosystem it forks.
 
 [Son of Anton]: the user's existing system that connects devices directly over global IPv6.

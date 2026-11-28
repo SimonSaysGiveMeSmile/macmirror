@@ -1,0 +1,25 @@
+# MacMirror
+
+> MacMirror is an open-source (GPLv3), early-stage Apple Sidecar / Luna Display alternative that turns an iPad or iPhone into a wireless display and control surface for a Mac, over the LAN or across networks via direct global IPv6. It forks the Moonlight game-streaming stack (the Lumen Apple-Silicon Sunshine host and moonlight-ios) and adds QR/token pairing with certificate pinning, IPv6 direct connect, file transfer and Mac-host HDR. Targets: up to 4K, 120 Hz, HDR, low latency, full keyboard / trackpad / touch control.
+
+- Status: scaffolding. Docs, a Milestone 0 host runner script and the host-side pairing QR generator exist; the host and client forks are not vendored yet.
+- Host stack: macOS, ScreenCaptureKit capture, VideoToolbox HEVC Main10 encode, CGEvent input, CGVirtualDisplay for extended desktop
+- Client stack: iPadOS / iOS native app (moonlight-ios fork), CAMetalLayer EDR rendering, GameController trackpad input
+- Pairing: a macmirror://pair link / QR carrying host IPv6, port, cert SHA-256 and a session token
+- No live demo
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/README.md): overview, constraints, getting started
+- [Product requirements](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/docs/PRD.md)
+- [Architecture](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/docs/ARCHITECTURE.md)
+- [Roadmap](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/docs/ROADMAP.md): milestones and current status
+- [Pairing protocol](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/tunnel/protocol/PAIRING.md): QR / link payload and fingerprint pinning
+
+## Optional
+
+- [Decision log](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/docs/DECISIONS.md)
+- [Pairing QR generator](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/tunnel/pairing-tool/generate-qr.mjs)
+- [Host notes](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/host/README.md)
+- [Client notes](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/client/README.md)
+- [Host runner script](https://github.com/SimonSaysGiveMeSmile/macmirror/blob/master/scripts/run-host.sh)
